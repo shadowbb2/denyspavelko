@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтернет-магазин</title>
+    <style>
+        body {font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px;}
+        .container {display:flex; gap:30px; max-width:1200px; margin:0 auto;}
+        .products, .cart {background:white; padding:20px; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,.1);}
+        .products {flex:2;}
+        .cart {flex:1;}
+        .product {border:1px solid #ddd; margin:15px 0; padding:15px; border-radius:8px;}
+        .counter-wrapper {display:flex; align-items:center; justify-content:center; gap:15px; margin:15px 0; font-size:20px; user-select:none;}
+        .items_control {width:40px; height:40px; background:#007bff; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;}
+        .items_control:hover {background:#0056b3;}
+        .items_current {min-width:50px; text-align:center; font-weight:bold;}
+        button.add-to-cart {padding:12px; background:#28a745; color:white; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:16px;}
+        button.add-to-cart:hover {background:#218838;}
+        .cart-item {
+            margin:10px 0; padding:12px; background:#f8f9fa; border-radius:5px;
+            cursor:pointer; position:relative; padding-right:30px;
+        }
+        .cart-item:hover {background:#e9ecef;}
+        .cart-item::after {content:"×"; position:absolute; right:10px; top:8px; font-size:24px; color:#dc3545;}
+        #cart-total {margin-top:20px; font-size:22px; font-weight:bold; text-align:center; color:#28a745;}
+        .clear-cart {margin-top:15px; padding:10px; background:#dc3545; color:white; border:none; border-radius:5px; cursor:pointer; width:100%;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="products">
+        <h1>Інтернет-магазин</h1>
+
+        <div class="product" data-price="499">
+            <h3>Футболка</h3>
+            <p>Ціна: 799 грн</p>
+            <div class="counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+            </div>
+            <button class="add-to-cart">Додати в кошик</button>
+        </div>
+
+        <div class="product" data-price="299">
+            <h3>Штани</h3>
+            <p>Ціна: 899 грн</p>
+            <div class="counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+            </div>
+            <button class="add-to-cart">Додати в кошик</button>
+        </div>
+
+        <div class="product" data-price="149">
+            <h3>чоботи</h3>
+            <p>Ціна: 2599 грн</p>
+            <div class="counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+            </div>
+            <button class="add-to-cart">Додати в кошик</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2>Кошик</h2>
+        <div id="cart-items"></div>
+        <div id="cart-total">Всього: 0 грн</div>
+        <button class="clear-cart">Очистити кошик</button>
+    </div>
+</div>
+
+<script>
+    let total = 0;
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+
+    // Лічильники +/-
+    window.addEventListener('click', function(e) {
+        if (!e.target.classList.contains('items_control')) return;
+        const wrapper = e.target.closest('.counter-wrapper');
+        if (!wrapper) return;
+        const counter = wrapper.querySelector('[data-counter]');
+
+        if (e.target.dataset.action === 'plus') {
+            counter.innerText = +counter.innerText + 1;
+        }
+        if (e.target.dataset.action === 'minus' && +counter.innerText > 1) {
+            counter.innerText = +counter.innerText - 1;
+        }
+    });
+
+    // Додати в кошик
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const product = this.closest('.product');
+            const title = product.querySelector('h3').innerText;
+            const price = +product.dataset.price;
+            const qty = +product.querySelector('[data-counter]').innerText;
+            const itemTotal = price * qty;
+
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `${title} × ${qty} шт. = ${itemTotal} грн`;
+            div.dataset.price = itemTotal;  // зберігаємо ціну позиції
+
+            cartItems.appendChild(div);
+            total += itemTotal;
+            cartTotal.innerText = `Всього: ${total} грн`;
+        });
+    });
+
+    // Видалити з кошика (клік по товару)
+    cartItems.addEventListener('click', function(e) {
+        const item = e.target.closest('.cart-item');
+        if (!item) return;
+
+        total -= +item.dataset.price;
+        cartTotal.innerText = `Всього: ${total} грн`;
+        item.remove();
+
+        if (total === 0) cartTotal.innerText = 'Всього: 0 грн';
+    });
+
+    // Очистити весь кошик
+    document.querySelector('.clear-cart').addEventListener('click', function() {
+        cartItems.innerHTML = '';
+        total = 0;
+        cartTotal.innerText = 'Всього: 0 грн';
+    });
+</script>
+
+</body>
+</html>
