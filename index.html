@@ -28,11 +28,9 @@
     </style>
 </head>
 <body>
-
 <div class="container">
     <div class="products">
         <h1>Інтернет-магазин</h1>
-
         <div class="product" data-price="499">
             <h3>Футболка</h3>
             <p>Ціна: 799 грн</p>
@@ -43,7 +41,6 @@
             </div>
             <button class="add-to-cart">Додати в кошик</button>
         </div>
-
         <div class="product" data-price="299">
             <h3>Штани</h3>
             <p>Ціна: 899 грн</p>
@@ -54,7 +51,6 @@
             </div>
             <button class="add-to-cart">Додати в кошик</button>
         </div>
-
         <div class="product" data-price="149">
             <h3>чоботи</h3>
             <p>Ціна: 2599 грн</p>
@@ -66,7 +62,6 @@
             <button class="add-to-cart">Додати в кошик</button>
         </div>
     </div>
-
     <div class="cart">
         <h2>Кошик</h2>
         <div id="cart-items"></div>
@@ -74,13 +69,10 @@
         <button class="clear-cart">Очистити кошик</button>
     </div>
 </div>
-
 <script>
     let total = 0;
     const cartItems = document.getElementById('cart-items');
     const cartTotal = document.getElementById('cart-total');
-
-    // Лічильники +/-
     window.addEventListener('click', function(e) {
         if (!e.target.classList.contains('items_control')) return;
         const wrapper = e.target.closest('.counter-wrapper');
@@ -94,8 +86,6 @@
             counter.innerText = +counter.innerText - 1;
         }
     });
-
-    // Додати в кошик
     document.querySelectorAll('.add-to-cart').forEach(btn => {
         btn.addEventListener('click', function() {
             const product = this.closest('.product');
@@ -103,19 +93,15 @@
             const price = +product.dataset.price;
             const qty = +product.querySelector('[data-counter]').innerText;
             const itemTotal = price * qty;
-
             const div = document.createElement('div');
             div.className = 'cart-item';
             div.innerHTML = `${title} × ${qty} шт. = ${itemTotal} грн`;
             div.dataset.price = itemTotal;  // зберігаємо ціну позиції
-
             cartItems.appendChild(div);
             total += itemTotal;
             cartTotal.innerText = `Всього: ${total} грн`;
         });
     });
-
-    // Видалити з кошика (клік по товару)
     cartItems.addEventListener('click', function(e) {
         const item = e.target.closest('.cart-item');
         if (!item) return;
@@ -126,14 +112,11 @@
 
         if (total === 0) cartTotal.innerText = 'Всього: 0 грн';
     });
-
-    // Очистити весь кошик
     document.querySelector('.clear-cart').addEventListener('click', function() {
         cartItems.innerHTML = '';
         total = 0;
         cartTotal.innerText = 'Всього: 0 грн';
     });
 </script>
-
 </body>
 </html>
