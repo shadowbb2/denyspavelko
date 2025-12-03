@@ -5,35 +5,207 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Інтернет-магазин</title>
     <style>
-        body {font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px;}
-        .container {display:flex; gap:30px; max-width:1200px; margin:0 auto;}
-        .products, .cart {background:white; padding:20px; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,.1);}
-        .products {flex:2;}
-        .cart {flex:1;}
-        .product {border:1px solid #ddd; margin:15px 0; padding:15px; border-radius:8px;}
-        .counter-wrapper {display:flex; align-items:center; justify-content:center; gap:15px; margin:15px 0; font-size:20px; user-select:none;}
-        .items_control {width:40px; height:40px; background:#007bff; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;}
-        .items_control:hover {background:#0056b3;}
-        .items_current {min-width:50px; text-align:center; font-weight:bold;}
-        button.add-to-cart {padding:12px; background:#28a745; color:white; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:16px;}
-        button.add-to-cart:hover {background:#218838;}
-        .cart-item {
-            margin:10px 0; padding:12px; background:#f8f9fa; border-radius:5px;
-            cursor:pointer; position:relative; padding-right:30px;
+        :root {
+            --primary: #007bff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --border: #dee2e6;
         }
-        .cart-item:hover {background:#e9ecef;}
-        .cart-item::after {content:"×"; position:absolute; right:10px; top:8px; font-size:24px; color:#dc3545;}
-        #cart-total {margin-top:20px; font-size:22px; font-weight:bold; text-align:center; color:#28a745;}
-        .clear-cart {margin-top:15px; padding:10px; background:#dc3545; color:white; border:none; border-radius:5px; cursor:pointer; width:100%;}
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .products, .cart {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            transition: transform 0.3s;
+        }
+        .products { flex: 2; min-width: 300px; }
+        .cart { flex: 1; min-width: 300px; position: sticky; top: 20px; align-self: start; }
+        h1, h2 { color: var(--dark); text-align: center; margin-top: 0; }
+        h1 { font-size: 2.5rem; margin-bottom: 30px; background: linear-gradient(90deg, #007bff, #6610f2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .product {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+        .product h3 {
+            margin: 0 0 10px;
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 10px 0;
+        }
+        .counter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            font-size: 24px;
+            user-select: none;
+        }
+        .items_control {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 28px;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .items_control:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+        .items_control:active { transform: scale(0.95); }
+        .items_current {
+            min-width: 70px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 28px;
+            color: var(--dark);
+        }
+        .add-to-cart {
+            padding: 14px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .add-to-cart:hover {
+            background: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40,167,69,0.3);
+        }
+        .cart-item {
+            margin: 12px 0;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 12px;
+            position: relative;
+            padding-right: 45px;
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        .cart-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .cart-item::after {
+            content: "✕";
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: var(--danger);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .cart-item::after:hover {
+            background: rgba(220,53,69,0.1);
+        }
+        #cart-total {
+            margin: 25px 0;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--success);
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 12px;
+        }
+        .clear-cart, .checkout {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .clear-cart {
+            background: var(--danger);
+            color: white;
+        }
+        .clear-cart:hover { background: #c82333; }
+        .checkout {
+            background: #6610f2;
+            color: white;
+        }
+        .checkout:hover {
+            background: #510bc4;
+            transform: translateY(-3px);
+        }
+        .empty-cart {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 40px 20px;
+            font-size: 18px;
+        }
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .cart { position: static; }
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="products">
-        <h1>Інтернет-магазин</h1>
+        <h1>Shop</h1>
         <div class="product" data-price="499">
             <h3>Футболка</h3>
-            <p>Ціна: 799 грн</p>
+            <p class="price">499 грн</p>
             <div class="counter-wrapper">
                 <div class="items_control" data-action="minus">-</div>
                 <div class="items_current" data-counter>1</div>
@@ -41,9 +213,9 @@
             </div>
             <button class="add-to-cart">Додати в кошик</button>
         </div>
-        <div class="product" data-price="299">
-            <h3>Штани</h3>
-            <p>Ціна: 899 грн</p>
+        <div class="product" data-price="899">
+            <h3>Джинси</h3>
+            <p class="price">899 грн</p>
             <div class="counter-wrapper">
                 <div class="items_control" data-action="minus">-</div>
                 <div class="items_current" data-counter>1</div>
@@ -51,9 +223,9 @@
             </div>
             <button class="add-to-cart">Додати в кошик</button>
         </div>
-        <div class="product" data-price="149">
-            <h3>чоботи</h3>
-            <p>Ціна: 2599 грн</p>
+        <div class="product" data-price="2599">
+            <h3>Чоботи</h3>
+            <p class="price">2599 грн</p>
             <div class="counter-wrapper">
                 <div class="items_control" data-action="minus">-</div>
                 <div class="items_current" data-counter>1</div>
@@ -64,58 +236,85 @@
     </div>
     <div class="cart">
         <h2>Кошик</h2>
-        <div id="cart-items"></div>
+        <div id="cart-items">
+            <div class="empty-cart">Кошик порожній 😔<br>Додайте товари!</div>
+        </div>
         <div id="cart-total">Всього: 0 грн</div>
         <button class="clear-cart">Очистити кошик</button>
+        <button class="checkout">Оформити замовлення</button>
     </div>
 </div>
 <script>
     let total = 0;
-    const cartItems = document.getElementById('cart-items');
+    const cartItemsContainer = document.getElementById('cart-items');
     const cartTotal = document.getElementById('cart-total');
-    window.addEventListener('click', function(e) {
+    document.addEventListener('click', function(e) {
         if (!e.target.classList.contains('items_control')) return;
-        const wrapper = e.target.closest('.counter-wrapper');
-        if (!wrapper) return;
-        const counter = wrapper.querySelector('[data-counter]');
-
+        const counterWrapper = e.target.closest('.counter-wrapper');
+        const counter = counterWrapper.querySelector('[data-counter]');
+        let value = parseInt(counter.innerText);
         if (e.target.dataset.action === 'plus') {
-            counter.innerText = +counter.innerText + 1;
+            value++;
         }
-        if (e.target.dataset.action === 'minus' && +counter.innerText > 1) {
-            counter.innerText = +counter.innerText - 1;
+        if (e.target.dataset.action === 'minus' && value > 1) {
+            value--;
         }
+        counter.innerText = value;
     });
-    document.querySelectorAll('.add-to-cart').forEach(btn => {
-        btn.addEventListener('click', function() {
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
             const product = this.closest('.product');
             const title = product.querySelector('h3').innerText;
-            const price = +product.dataset.price;
-            const qty = +product.querySelector('[data-counter]').innerText;
-            const itemTotal = price * qty;
-            const div = document.createElement('div');
-            div.className = 'cart-item';
-            div.innerHTML = `${title} × ${qty} шт. = ${itemTotal} грн`;
-            div.dataset.price = itemTotal;  // зберігаємо ціну позиції
-            cartItems.appendChild(div);
-            total += itemTotal;
-            cartTotal.innerText = `Всього: ${total} грн`;
+            const price = parseInt(product.dataset.price);
+            const quantity = parseInt(product.querySelector('[data-counter]').innerText);
+            const itemTotal = price * quantity;
+            const existingItem = Array.from(cartItemsContainer.children).find(item => 
+                item.textContent.includes(title) && !item.classList.contains('empty-cart')
+            );
+            if (existingItem) {
+                const oldQty = parseInt(existingItem.textContent.match(/× (\d+)/)[1]);
+                const newQty = oldQty + quantity;
+                const newTotal = price * newQty;
+                existingItem.innerHTML = `${title} × ${newQty} шт. = ${newTotal} грн <span style="float:right; opacity:0.6; font-size:0.9em;">+${quantity}</span>`;
+                existingItem.dataset.price = newTotal;
+                total += itemTotal;
+            } else {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `${title} × ${quantity} шт. = ${itemTotal} грн`;
+                div.dataset.price = itemTotal;
+                if (cartItemsContainer.querySelector('.empty-cart')) {
+                    cartItemsContainer.innerHTML = '';
+                }
+                cartItemsContainer.appendChild(div);
+                total += itemTotal;
+            }
+            cartTotal.innerHTML = `<strong>Всього: ${total} грн</strong>`;
         });
     });
-    cartItems.addEventListener('click', function(e) {
+    cartItemsContainer.addEventListener('click', function(e) {
         const item = e.target.closest('.cart-item');
         if (!item) return;
-
-        total -= +item.dataset.price;
-        cartTotal.innerText = `Всього: ${total} грн`;
+        total -= parseInt(item.dataset.price);
         item.remove();
-
-        if (total === 0) cartTotal.innerText = 'Всього: 0 грн';
+        cartTotal.innerHTML = `<strong>Всього: ${total} грн</strong>`;
+        if (cartItemsContainer.children.length === 0) {
+            cartItemsContainer.innerHTML = '<div class="empty-cart">Кошик порожній 😔<br>Додайте товари!</div>';
+        }
     });
     document.querySelector('.clear-cart').addEventListener('click', function() {
-        cartItems.innerHTML = '';
-        total = 0;
-        cartTotal.innerText = 'Всього: 0 грн';
+        if (confirm('Ви впевнені, що хочете очистити кошик?')) {
+            cartItemsContainer.innerHTML = '<div class="empty-cart">Кошик порожній 😔<br>Додайте товари!</div>';
+            total = 0;
+            cartTotal.innerHTML = 'Всього: 0 грн';
+        }
+    });
+    document.querySelector('.checkout').addEventListener('click', function() {
+        if (total === 0) {
+            alert('Ваш кошик порожній!');
+            return;
+        }
+        alert(`Дякуємо за замовлення!\nДо сплати: ${total} грн\nМи зв'яжемося з вами найближчим часом ❤️`);
     });
 </script>
 </body>
